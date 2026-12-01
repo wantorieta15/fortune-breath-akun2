@@ -22,6 +22,8 @@ def _digest(text):
 
 def run():
     text = ENTRY
+    if not text:
+        raise ValueError("entry must not be empty")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
     if len(text) > LIMIT:
