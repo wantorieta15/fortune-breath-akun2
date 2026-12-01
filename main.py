@@ -35,6 +35,11 @@ def main():
     with open(path, "w", encoding="utf-8", newline="") as output:
         output.write(line)
     os.chmod(path, 0o644)
+    with open(path, "r", encoding="utf-8", newline="") as check:
+        written = check.read()
+    digest = hashlib.sha256(written.encode("utf-8")).hexdigest()
+    if digest != FORTUNE_SHA256:
+        raise ValueError("written entry.txt does not match frozen SHA-256")
     print("wrote %s (%d chars)" % (path, len(line)))
     return 0
 
